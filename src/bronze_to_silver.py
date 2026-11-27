@@ -34,7 +34,7 @@ def main():
 
     # 5. Write Parquet
     out_path = SILVER_DIR / f"era5_gcc_{MONTH}.parquet"
-    df.to_parquet(out_path, index=False)
+    df.to_parquet(out_path, index=False, coerce_timestamps="us")
     seconds = time.perf_counter() - start
 
     # ---------- Checks ----------
