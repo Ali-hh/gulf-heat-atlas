@@ -62,3 +62,15 @@ def heat_index_c(temp_c, rh):
         full - dry_adjust + humid_adjust
     )
     return f_to_c(hi_f)
+
+
+# ---------- Wet-bulb temperature (Stull 2011) ----------
+def wet_bulb_c(temp_c, rh):
+    """Wet-bulb temperature (°C) from temperature (°C) and relative humidity (%)."""
+    return (
+        temp_c * F.atan(0.151977 * F.sqrt(rh + 8.313659))
+        + F.atan(temp_c + rh)
+        - F.atan(rh - 1.676331)
+        + 0.00391838 * F.pow(rh, 1.5) * F.atan(0.023101 * rh)
+        - 4.686035
+    )
