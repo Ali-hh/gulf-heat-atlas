@@ -1,0 +1,7 @@
+services:
+  hello:                              # service name (you pick it)
+    image: python:3.11-slim           # image to start from (downloaded from Docker Hub)
+    volumes:
+      - ./hello.py:/app/hello.py:ro   # host file -> path inside container, read-only
+      - ../../data/gold:/data:ro      # your Gold folder -> /data inside container
+    command: python /app/hello.py     # what the container runs, then it exits
