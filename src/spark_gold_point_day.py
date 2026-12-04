@@ -8,7 +8,7 @@ from pyspark.sql import functions as F
 
 from heat_formulas import relative_humidity, heat_index_c, wet_bulb_c
 
-SILVER_PATH = "data/silver/era5_gcc_2024_07.parquet"  # <- use the same path as in spark_read_silver.py
+SILVER_PATH = "data/silver/era5_gcc_202407.parquet"  # <- use the same path as in spark_read_silver.py
 GOLD_PATH = "data/gold/point_day/2024_07"
 
 HI_DANGER_C = 39.4   # NWS "Danger" (103 F)
